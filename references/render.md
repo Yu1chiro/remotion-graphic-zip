@@ -52,7 +52,7 @@ mg/durasi.sh "Suara Voiceover.mp3"          # cetak VO, DUR, FRAMES, FADE_ST
 mg/durasi.sh "Suara Voiceover.mp3" 30       # dengan target durasi user 30 detik
 ```
 
-Skrip berhenti dengan pesan jelas kalau hasilnya lebih dari 60 detik atau target user terlalu pendek untuk suaranya. Kalau itu terjadi, berhenti dan tanyakan ke user (Langkah 5 SKILL.md).
+Skrip berhenti dengan pesan jelas kalau target user terlalu pendek untuk suaranya. Kalau itu terjadi, berhenti dan tanyakan ke user (Langkah 5 SKILL.md). Tidak ada batas maksimal durasi.
 
 Jeda antarkalimat (turunkan angka `noise`, misalnya -30dB, kalau rekamannya bising):
 

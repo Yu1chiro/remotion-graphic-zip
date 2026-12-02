@@ -1,6 +1,6 @@
 ---
 name: motion-graphic-by-hiro
-description: Bikin video explainer motion graphic portrait 9:16 (1080×1920, untuk Reels, TikTok, Shorts) dari sebuah topik, dengan hasil akhir berupa paket ZIP berisi kode proyek yang bisa di-render sendiri oleh user menjadi MP4 (H.264 + AAC, 30 fps). Panjang video mengikuti voiceover, maksimal 60 detik. Claude menulis naskah VO, menanyakan aset sekali saja (suara, gambar, video referensi, musik), menyusun rencana adegan untuk disetujui, menyusun proyek bertahap supaya bisa dilanjutkan kalau limit habis, lalu mengecek proyek dan mengemasnya jadi ZIP. Pakai skill ini setiap kali user minta video motion graphic, video explainer animasi, kinetic typography, video penjelasan singkat, "buatin video tentang ...", mengunggah voiceover/gambar/video referensi untuk dijadikan video animasi, atau minta revisi video yang dibuat dengan skill ini, walaupun nama skill tidak disebut. Komunikasi dengan user selalu dalam Bahasa Indonesia.
+description: Bikin video explainer motion graphic portrait 9:16 (1080×1920, untuk Reels, TikTok, Shorts) dari sebuah topik, dengan hasil akhir berupa paket ZIP berisi kode proyek yang bisa di-render sendiri oleh user menjadi MP4 (H.264 + AAC, 30 fps). Panjang video mengikuti voiceover/transkrip user, tanpa batas maksimal. Claude menulis naskah VO, menanyakan aset sekali saja (suara, gambar, video referensi, musik), menyusun rencana adegan untuk disetujui, menyusun proyek bertahap supaya bisa dilanjutkan kalau limit habis, lalu mengecek proyek dan mengemasnya jadi ZIP. Pakai skill ini setiap kali user minta video motion graphic, video explainer animasi, kinetic typography, video penjelasan singkat, "buatin video tentang ...", mengunggah voiceover/gambar/video referensi untuk dijadikan video animasi, atau minta revisi video yang dibuat dengan skill ini, walaupun nama skill tidak disebut. Komunikasi dengan user selalu dalam Bahasa Indonesia.
 ---
 
 # Motion Graphic 
@@ -14,7 +14,7 @@ Bicara dengan user dalam Bahasa Indonesia yang santai dan jelas. Banyak pemakai 
 | Hal | Aturan |
 |---|---|
 | Hasil akhir yang diserahkan | File ZIP berisi kode proyek lengkap yang bisa di-render sendiri oleh user. MP4 tidak dikirim, MP4 dihasilkan user dari ZIP itu |
-| Durasi | Voiceover + 1 detik pembuka + 1,5 detik penutup, dibulatkan ke atas ke detik penuh. Maksimal 60 detik |
+| Durasi | Voiceover + 1 detik pembuka + 1,5 detik penutup, dibulatkan ke atas ke detik penuh. Tidak ada batas maksimal, durasi sepenuhnya mengikuti voiceover/transkrip user |
 | Frame rate | 30 fps konstan. Jumlah frame = durasi × 30 |
 | Format MP4 hasil render | MP4, video H.264 (yuv420p), audio AAC 48 kHz |
 | Ukuran layar | Selalu portrait 9:16, 1080×1920. Tidak perlu menanyakan orientasi ke user, dan video referensi yang landscape tetap dibuat portrait |
@@ -23,7 +23,7 @@ Video hasil milik user sepenuhnya, jadi jangan menempelkan watermark, logo, atau
 
 Durasi yang sudah dihitung di Langkah 5 dipakai sebagai angka pasti sampai akhir. Visual dan suara disusun di atas timeline itu, jadi file yang lebih pendek akan memotong penutup dan file yang lebih panjang akan menyisakan ekor kosong. Proyek di dalam ZIP harus sudah mengunci angka itu (durasi, jumlah frame, 30 fps, 1080×1920) supaya hasil render user sama persis.
 
-Kalau user menyebut target durasi sendiri (misalnya "30 detik aja"), pakai target itu selama voiceover-nya muat dan tidak lebih dari 60 detik.
+Kalau user menyebut target durasi sendiri (misalnya "30 detik aja"), pakai target itu selama voiceover-nya muat.
 
 ## Permintaan khusus dari user
 
@@ -43,12 +43,12 @@ Cek apa yang sudah dibawa user: cuma topik, naskah jadi, atau naskah plus file s
 
 ### Langkah 2 — Tulis naskah voiceover
 
-- Panjang naskah mengikuti kebutuhan topik, paling banyak sekitar 140 kata. Patokan kecepatan bicara Bahasa Indonesia ±2,5 kata per detik, dan video maksimal 60 detik termasuk pembuka dan penutup. Topik sederhana cukup pendek. Jangan menambah kalimat cuma supaya videonya panjang.
+- Panjang naskah mengikuti kebutuhan topik dan tidak ada batas maksimal. Patokan kecepatan bicara Bahasa Indonesia ±2,5 kata per detik. Topik sederhana cukup pendek. Jangan menambah kalimat cuma supaya videonya panjang.
 - Alur: hook di 3 detik pertama, 2–3 poin inti, lalu penutup yang membekas.
 - Kalimat pendek dan bahasa lisan. Kalimat pendek lebih gampang dipecah jadi teks layar dan lebih enak dibaca mesin suara.
 - Tulis angka, singkatan, dan istilah asing sesuai cara mengucapkannya kalau ada risiko salah baca (misalnya "dua puluh persen", bukan "20%").
 - Jangan mengarang fakta. Kalau topiknya butuh data, cari dulu lewat web search kalau tersedia. Kalau tidak, pakai klaim umum yang aman.
-- Batas 60 detik dijaga di tahap ini. Nanti suara tidak boleh dipercepat atau dipotong, jadi naskah yang kepanjangan harus dipendekkan sekarang.
+- Nanti suara tidak boleh dipercepat atau dipotong, jadi panjang naskah ditentukan sekarang sesuai kebutuhan topik.
 
 Tampilkan dengan format ini:
 
@@ -83,13 +83,13 @@ Lalu tentukan:
 
 Gambar dari user jadi bahan utama visual. Jangan diganti stok generik atau visual yang tidak berhubungan. Tanpa gambar, bangun visual dari bentuk, ikon vektor, diagram, angka besar, dan tipografi, lalu sampaikan bahwa itu grafis buatan kode, bukan foto atau gambar AI fotorealistik.
 
-**Mode tanpa suara.** Kalau user tidak punya voiceover, cek dulu apakah ada TTS di lingkungan (`references/render.md` bagian 1). Biasanya tidak ada, jadi jangan berpura-pura bisa. Sarankan user membuat suara dari naskah tadi, lalu mengunggahnya. Kalau user tetap mau lanjut, buat **draf bisu**: timing dihitung dari jumlah kata (±2,5 kata per detik), tetap maksimal 60 detik, dan diberi label jelas bahwa ini draf yang belum tersinkron dengan suara.
+**Mode tanpa suara.** Kalau user tidak punya voiceover, cek dulu apakah ada TTS di lingkungan (`references/render.md` bagian 1). Biasanya tidak ada, jadi jangan berpura-pura bisa. Sarankan user membuat suara dari naskah tadi, lalu mengunggahnya. Kalau user tetap mau lanjut, buat **draf bisu**: timing dihitung dari jumlah kata (±2,5 kata per detik), dan diberi label jelas bahwa ini draf yang belum tersinkron dengan suara.
 
 ### Langkah 4 — Rencana adegan, minta persetujuan
 
 Sebelum menyusun rencana:
 1. Ukur durasi voiceover dengan `ffprobe` dan cari jeda antarkalimat dengan `silencedetect`. Jangan menebak dari jumlah kata. Kamu tidak bisa mendengar audio, jadi timing per kata adalah perkiraan dari jeda dan panjang kata. Sebut itu ke user.
-2. Hitung durasi video (Langkah 5). Kalau lebih dari 60 detik, berhenti di sini.
+2. Hitung durasi video (Langkah 5).
 3. Kalau ada video referensi, ambil beberapa frame dan baca bahasa visualnya: warna, tipografi, komposisi, ritme potongan, transisi. Referensi dipakai sebagai inspirasi saja, bukan untuk disalin adegan per adegan.
 
 Lalu tampilkan rencana adegan yang ringkas:
@@ -114,8 +114,7 @@ Contoh: suara 37,3 detik → 39,8 → video 40 detik (1.200 frame). Suara 52,6 d
 
 `scripts/durasi.sh` menghitung angka ini langsung dari file suara.
 
-- **60 detik atau kurang**: lanjut. Detik pembuka dan penutup diisi visual yang bermakna (judul, aksen, ringkasan), bukan layar hitam atau beku.
-- **Lebih dari 60 detik** (suara lebih dari ±57 detik): jangan lanjut membangun proyek. Jangan memotong kata, mempercepat suara, atau memampatkan jeda. Jelaskan ke user dan minta keputusan: naskah dipendekkan, suara direkam ulang, atau jalan lain yang mereka setujui.
+- Tidak ada batas durasi: berapa pun panjang suaranya, lanjut. Detik pembuka dan penutup diisi visual yang bermakna (judul, aksen, ringkasan), bukan layar hitam atau beku. Jangan memotong kata, mempercepat suara, atau memampatkan jeda.
 
 ### Langkah 6 — Produksi proyek bertahap
 
